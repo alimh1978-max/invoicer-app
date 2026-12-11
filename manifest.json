@@ -1,20 +1,32 @@
 {
   "name": "فاتورة - نظام الفواتير المتكامل",
   "short_name": "فاتورة",
-  "description": "تطبيق ذكي لإنشاء وإدارة وطباعة الفواتير سحابياً",
-  "start_url": "./index.html",
+  "description": "تطبيق فواتير متكامل مع قاعدة بيانات Supabase وتصدير PDF",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#eef2f6",
   "theme_color": "#1e3a5f",
-  "dir": "rtl",
-  "lang": "ar",
-  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
