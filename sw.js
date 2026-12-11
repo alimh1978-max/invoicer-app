@@ -1,4 +1,4 @@
-const CACHE_NAME = "fatoora-v1";
+const CACHE_NAME = "fatoora-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,6 @@ const ASSETS = [
   "./icon.png"
 ];
 
-// تثبيت ملفات الكاش
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
@@ -14,7 +13,6 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// تنظيف الكاش القديم عند التحديث
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -26,10 +24,9 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// معالجة الطلبات (جلب من الكاش أو الشبكة)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  if (event.request.url.includes("supabase.co")) return; // دع طلبات السحابية تمر مباشرة للشبكة
+  if (event.request.url.includes("supabase.co")) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

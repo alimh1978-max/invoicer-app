@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e3a5f" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <link rel="shortcut icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>فاتورة - نظام الفواتير المتكامل</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -411,7 +414,7 @@
     <!-- 1. إعداد بيانات الشركة والشعار والختم -->
     <div id="setup-view" class="panel hidden">
       <div class="logo-badge" style="margin-bottom: 8px;">
-        <img src="icon.png" alt="فاتورة" onerror="this.style.display='none'" />
+        <img src="./icon.png" alt="فاتورة" onerror="this.style.display='none'" />
         <h2>إعداد بيانات الشركة والهوية</h2>
       </div>
       <p class="sub">تُحفظ هذه البيانات تلقائياً لتظهر في الفاتورة بالشكل المطلوب.</p>
@@ -485,7 +488,7 @@
     <div id="editor-view" class="hidden">
       <div class="topbar no-print">
         <div class="logo-badge">
-          <img src="icon.png" alt="فاتورة" onerror="this.style.display='none'" />
+          <img src="./icon.png" alt="فاتورة" onerror="this.style.display='none'" />
           <div>
             <h2 style="margin:0;">تطبيق فاتورة</h2>
             <small style="color:var(--muted);">متصل بقاعدة البيانات السحابية Supabase</small>
@@ -677,7 +680,6 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    // تسجيل الـ Service Worker لـ PWA
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
@@ -698,6 +700,15 @@
     let stampBase64 = "";
     let catalogCache = {};
     let historyCache = [];
+
+    function safeParseJSON(raw, fallback = null) {
+      if (!raw || typeof raw !== "string") return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -795,7 +806,7 @@
     }
 
     async function init() {
-      const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+      const prof = safeParseJSON(localStorage.getItem(PROFILE_KEY), null);
       if (prof && prof.name) {
         loadProfileToForm(prof);
         showEditor();
@@ -1021,7 +1032,7 @@
 
     function renderInvoice() {
       const data = collectInvoiceData();
-      const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      const prof = safeParseJSON(localStorage.getItem(PROFILE_KEY), {});
       const curr = prof.currency ? ` ${prof.currency}` : "";
 
       document.getElementById("p-co-name").textContent = prof.name || "";
@@ -1084,7 +1095,6 @@
       document.getElementById("preview-view").classList.remove("hidden");
     }
 
-    // دالة تصدير الفاتورة كـ PDF مباشر
     function downloadPDF() {
       const element = document.getElementById("invoice-sheet");
       const clientName = document.getElementById("p-client").textContent || "عميل";
@@ -1120,7 +1130,7 @@
     }
 
     function renderHistoryTable() {
-      const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      const prof = safeParseJSON(localStorage.getItem(PROFILE_KEY), {});
       const curr = prof.currency ? ` ${prof.currency}` : "";
       const tbody = document.getElementById("history-tbody");
       tbody.innerHTML = "";
@@ -1190,7 +1200,7 @@
 
     function exportBackup() {
       const backup = {
-        profile: JSON.parse(localStorage.getItem(PROFILE_KEY) || "null"),
+        profile: safeParseJSON(localStorage.getItem(PROFILE_KEY), null),
         counter: localStorage.getItem(COUNTER_KEY) || "1",
         history: historyCache,
         catalog: catalogCache
